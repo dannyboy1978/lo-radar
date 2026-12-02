@@ -9,6 +9,9 @@ export const BRAND_NAME = "LoanOpticsAI";
 export const PARENT_COMPANY = "TechStack Consulting LLC";
 export const SITE_URL = "https://loanopticsai.com";
 
+// ─── ANALYTICS — Google Analytics 4 ─────────────────────────────────────
+export const GA_ID = "G-1WP8FP4Z2T";
+
 // ─── BOOKING — primary CTA destination (GHL calendar) ───────────────────
 // All venture sites share a single TechStack Strategy Call calendar. The
 // product & UTM params tag every booking with its origin so we can see
