@@ -14,30 +14,31 @@ const SITE = "https://loanopticsai.com";
 
 const STATIC_PAGES = [
   { path: "/",                                              priority: "1.0", changefreq: "weekly"  },
-  { path: "/pricing",                                       priority: "0.9", changefreq: "weekly"  },
-  { path: "/enterprise",                                    priority: "0.9", changefreq: "monthly" },
-  { path: "/hppa",                                          priority: "0.9", changefreq: "monthly" },
-  { path: "/ai-for-loan-officers",                          priority: "0.9", changefreq: "monthly" },
-  { path: "/mortgage-client-retention-software",            priority: "0.9", changefreq: "monthly" },
-  { path: "/best/crm-for-loan-officers",                    priority: "0.8", changefreq: "monthly" },
-  { path: "/recapture-rate",                                priority: "0.8", changefreq: "monthly" },
-  { path: "/blog",                                          priority: "0.8", changefreq: "weekly"  },
-  { path: "/vs",                                            priority: "0.7", changefreq: "monthly" },
-  { path: "/integrations",                                  priority: "0.7", changefreq: "monthly" },
-  { path: "/security",                                      priority: "0.7", changefreq: "monthly" },
-  { path: "/security/credit-signal-methodology",            priority: "0.7", changefreq: "monthly" },
-  { path: "/security/employer-authorization",               priority: "0.7", changefreq: "monthly" },
-  { path: "/security/consent-management",                   priority: "0.7", changefreq: "monthly" },
-  { path: "/security/state-disclosures",                    priority: "0.7", changefreq: "monthly" },
-  { path: "/security/respa-opinion",                        priority: "0.6", changefreq: "monthly" },
-  { path: "/compliance/tcpa-for-loan-officers",             priority: "0.7", changefreq: "monthly" },
-  { path: "/compliance/respa-section-8-past-client-marketing", priority: "0.7", changefreq: "monthly" },
-  { path: "/compliance/ai-outreach-compliance",             priority: "0.7", changefreq: "monthly" },
-  { path: "/about",                                         priority: "0.6", changefreq: "monthly" },
-  { path: "/contact",                                       priority: "0.6", changefreq: "monthly" },
-  { path: "/glossary",                                      priority: "0.6", changefreq: "monthly" },
-  { path: "/privacy",                                       priority: "0.3", changefreq: "yearly"  },
-  { path: "/terms",                                         priority: "0.3", changefreq: "yearly"  },
+  { path: "/pricing/",                                       priority: "0.9", changefreq: "weekly"  },
+  { path: "/enterprise/",                                    priority: "0.9", changefreq: "monthly" },
+  { path: "/hppa/",                                          priority: "0.9", changefreq: "monthly" },
+  { path: "/ai-for-loan-officers/",                          priority: "0.9", changefreq: "monthly" },
+  { path: "/mortgage-client-retention-software/",            priority: "0.9", changefreq: "monthly" },
+  { path: "/best/crm-for-loan-officers/",                    priority: "0.8", changefreq: "monthly" },
+  { path: "/recapture-rate/",                                priority: "0.8", changefreq: "monthly" },
+  { path: "/blog/",                                          priority: "0.8", changefreq: "weekly"  },
+  { path: "/vs/",                                            priority: "0.7", changefreq: "monthly" },
+  { path: "/integrations/",                                  priority: "0.7", changefreq: "monthly" },
+  { path: "/security/",                                      priority: "0.7", changefreq: "monthly" },
+  { path: "/security/credit-signal-methodology/",            priority: "0.7", changefreq: "monthly" },
+  { path: "/security/employer-authorization/",               priority: "0.7", changefreq: "monthly" },
+  { path: "/security/consent-management/",                   priority: "0.7", changefreq: "monthly" },
+  { path: "/security/state-disclosures/",                    priority: "0.7", changefreq: "monthly" },
+  { path: "/security/respa-opinion/",                        priority: "0.6", changefreq: "monthly" },
+  { path: "/compliance/",                                  priority: "0.8", changefreq: "monthly" },
+  { path: "/compliance/tcpa-for-loan-officers/",             priority: "0.7", changefreq: "monthly" },
+  { path: "/compliance/respa-section-8-past-client-marketing/", priority: "0.7", changefreq: "monthly" },
+  { path: "/compliance/ai-outreach-compliance/",             priority: "0.7", changefreq: "monthly" },
+  { path: "/about/",                                         priority: "0.6", changefreq: "monthly" },
+  { path: "/contact/",                                       priority: "0.6", changefreq: "monthly" },
+  { path: "/glossary/",                                      priority: "0.6", changefreq: "monthly" },
+  { path: "/privacy/",                                       priority: "0.3", changefreq: "yearly"  },
+  { path: "/terms/",                                         priority: "0.3", changefreq: "yearly"  },
 ];
 
 function escapeXml(s) {
@@ -69,7 +70,7 @@ export async function GET() {
   // Each comparison page is high-intent (someone typing "X vs Y" is far
   // down the funnel). Priority 0.8.
   for (const c of COMPETITORS) {
-    entries.push(urlEntry(`${SITE}/vs/${c.slug}`, today, "monthly", "0.8"));
+    entries.push(urlEntry(`${SITE}/vs/${c.slug}/`, today, "monthly", "0.8"));
   }
 
   // ─── blog posts ────────────────────────────────────────────────────────

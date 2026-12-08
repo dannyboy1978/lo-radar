@@ -31,5 +31,8 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
+# Single advertised sitemap (GSC fix 2026-12-07, L1): the @astrojs/sitemap
+# index lists every page in canonical trailing-slash form. The manual
+# /sitemap.xml endpoint still exists and now uses the same slash form,
+# but only this one is advertised so Google gets one inventory.
 Sitemap: https://loanopticsai.com/sitemap-index.xml
-Sitemap: https://loanopticsai.com/sitemap.xml

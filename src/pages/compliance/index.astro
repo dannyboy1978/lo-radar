@@ -1,0 +1,101 @@
+---
+import { BOOKING_URL, SITE_URL } from "../../config.js";
+import Base from "../../layouts/Base.astro";
+
+const breadcrumbs = [
+  { name: "Home", url: SITE_URL + "/" },
+  { name: "Compliance", url: SITE_URL + "/compliance/" },
+];
+
+const faq = [
+  {
+    q: "Which laws govern past-client mortgage outreach?",
+    a: "Three layers. The TCPA governs the calls and texts themselves: consent, quiet hours, and opt-outs. RESPA Section 8 governs the money around the marketing: kickbacks, co-marketing, and Marketing Services Agreements. And AI-generated outreach adds an overlay on the existing RESPA / TILA / TCPA / FCRA / GLBA stack, covering AI voice under TCPA, FCRA status if a tool pulls credit, and hallucinated rates or terms as a TILA and UDAAP risk. The three guides on this page take one layer each.",
+  },
+  {
+    q: "Does LoanOpticsAI send outreach to past clients on my behalf?",
+    a: "No. The pattern LoanOpticsAI runs is draft, approve, log: the AI drafts, a named human reviews and approves each message, and the message leaves from the loan officer's own systems or an employer-controlled sending channel, with a full audit log capturing every version. Autonomous outbound AI voice or SMS without a human-in-the-loop checkpoint raises TCPA and state mini-TCPA exposure most compliance teams will not accept.",
+  },
+  {
+    q: "Is this compliance guidance legal advice?",
+    a: "No. These guides summarize the operational posture LoanOpticsAI runs on. Mortgage compliance rules, including the FCC's one-to-one consent rule and state mini-TCPA overlays, are actively litigated and change; verify specific rules with counsel before relying on operational guidance.",
+  },
+];
+---
+
+<Base
+  title="Mortgage Outreach Compliance Guides: TCPA, RESPA Section 8 & AI | LoanOpticsAI"
+  description="Working compliance guides for mortgage loan officers doing past-client outreach: TCPA consent, quiet hours and state mini-TCPA rules; RESPA Section 8 kickbacks, co-marketing and MSAs; and the compliance overlay for AI-generated outreach. Not legal advice."
+  canonical={SITE_URL + "/compliance/"}
+  breadcrumbs={breadcrumbs}
+  faq={faq}
+>
+  <section class="pt-24 md:pt-32 pb-16 bg-ink-950 text-white">
+    <div class="container-xl max-w-5xl">
+      <div class="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.3em] text-gradient-gold mb-6">
+        <span class="w-6 h-px bg-gold-gradient"></span>
+        Compliance guides
+      </div>
+      <h1 class="font-serif text-5xl md:text-7xl leading-[0.98] tracking-tight mb-6">
+        Outreach compliance,
+        <span class="italic text-gradient-gold">in working form.</span>
+      </h1>
+      <p class="text-xl text-ink-300 font-light leading-relaxed max-w-3xl">
+        Past-client outreach sits under three bodies of rules at once: the TCPA for the calls and texts, RESPA Section 8 for the money around the marketing, and a newer AI overlay on the RESPA / TILA / TCPA / FCRA / GLBA stack. These are the three guides LoanOpticsAI operates by, one per layer, written as operating posture rather than legal summary.
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════ Not legal advice ═══════ -->
+  <section class="py-6 bg-amber-50 border-y border-amber-200">
+    <div class="container-xl max-w-4xl">
+      <p class="text-sm text-amber-900"><strong>Not legal advice.</strong> These guides summarize the operational posture LoanOpticsAI runs on. Rules in this area are actively litigated and change; verify specific rules with counsel before relying on operational guidance.</p>
+    </div>
+  </section>
+
+  <section class="py-14 bg-white">
+    <div class="container-xl max-w-4xl prose prose-lg max-w-none">
+      <h2 class="font-serif text-3xl md:text-4xl text-ink-900 tracking-tight leading-[1.15] mb-5">Why past-client marketing needs its own compliance pass.</h2>
+      <p class="text-ink-700 leading-relaxed">A past-client book feels like the safest audience a loan officer has: these borrowers already know you. The rules do not treat it that way. The established-business-relationship exception under the TCPA is narrower than most loan officers assume and does not cover marketing calls or texts without separate consent. Consent given to a named loan officer at one lender does not follow that loan officer to the next employer. And the moment a real estate agent, a co-marketing arrangement, or an AI drafting tool enters the picture, RESPA Section 8 and the AI compliance overlay apply on top of the calling rules.</p>
+      <p class="text-ink-700 leading-relaxed">The posture that holds up across all three layers is the same: document the consent basis per contact, gate every send against live opt-out status, run sends against the borrower's time zone, pay fair market value for genuine marketing services and nothing for referrals, and keep a human approver and a full audit log on every AI-drafted message. Each guide below works through one layer in detail.</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-ink-50">
+    <div class="container-xl max-w-6xl">
+      <div class="text-xs font-bold uppercase tracking-widest text-refi-700 mb-3">The three guides</div>
+      <h2 class="font-serif text-3xl md:text-4xl text-ink-900 tracking-tight leading-[1.1] mb-10">
+        One guide per layer.
+      </h2>
+
+      <div class="grid md:grid-cols-3 gap-4">
+        <a href="/compliance/tcpa-for-loan-officers/" class="block bg-white rounded-xl p-6 border border-ink-100 hover:border-refi-300 hover:shadow-md transition-all">
+          <h3 class="font-serif text-xl text-ink-900 leading-tight mb-3">TCPA for Loan Officers</h3>
+          <p class="text-sm text-ink-600 leading-relaxed">The federal law governing calls and texts to consumer phones. Prior express written consent and the one-to-one consent rule, federal quiet hours of 9 PM to 8 AM in the called party's time zone, stricter state mini-TCPA overlays in Florida, Oklahoma, Maryland, and Washington, permanent cross-channel opt-outs, the limits of the established-business-relationship exception, and the re-consent first-touch required when a loan officer changes employers.</p>
+        </a>
+
+        <a href="/compliance/respa-section-8-past-client-marketing/" class="block bg-white rounded-xl p-6 border border-ink-100 hover:border-refi-300 hover:shadow-md transition-all">
+          <h3 class="font-serif text-xl text-ink-900 leading-tight mb-3">RESPA Section 8 for Past-Client Marketing</h3>
+          <p class="text-sm text-ink-600 leading-relaxed">The federal anti-kickback rule. What counts as a thing of value given for referrals of settlement-service business, how co-marketing stays legal when each party pays fair market value for its proportional share, why Marketing Services Agreements are legal but strictly enforced on documentation, when a closing gift is and is not a Section 8 problem, and the penalties: civil fines up to $10,000 per violation, up to one year imprisonment, and treble damages in private actions.</p>
+        </a>
+
+        <a href="/compliance/ai-outreach-compliance/" class="block bg-white rounded-xl p-6 border border-ink-100 hover:border-refi-300 hover:shadow-md transition-all">
+          <h3 class="font-serif text-xl text-ink-900 leading-tight mb-3">AI Outreach Compliance</h3>
+          <p class="text-sm text-ink-600 leading-relaxed">The AI overlay on the existing compliance stack. Why outbound AI voice calling without prior express written consent is a TCPA risk under the FCC's position on AI-generated voices, how an AI tool that pulls consumer credit becomes a consumer reporting agency under FCRA (LoanOpticsAI is not a CRA and does not pull consumer credit), how a hallucinated rate or APR becomes a TILA and UDAAP problem, and the draft-approve-log pattern, including the seven-element audit log, that a bank compliance officer signs off on.</p>
+        </a>
+      </div>
+
+      <p class="text-ink-700 leading-relaxed mt-10 max-w-4xl">For the platform-level posture behind these guides, see <a href="/security/" class="text-refi-700 underline">/security</a> (RESPA, TILA, TCPA, FCRA, GLBA, and HPPA handling) and the consent workflow at <a href="/security/consent-management/" class="text-refi-700 underline">/security/consent-management</a>.</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="container-xl max-w-4xl text-center">
+      <h2 class="font-serif text-3xl md:text-4xl text-ink-900 mb-5">Compliance gates, run as code.</h2>
+      <p class="text-lg text-ink-700 mb-8 max-w-2xl mx-auto">LoanOpticsAI runs the consent, opt-out, timezone, and audit-log rules in these guides as code-level gates on every draft. See the posture on your own book in a 15-minute walkthrough.</p>
+      <a href={BOOKING_URL} target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-7 py-4 bg-gold-gradient text-ink-950 rounded-lg font-semibold text-sm tracking-wide hover:shadow-2xl transition-all">
+        Book the walkthrough
+      </a>
+    </div>
+  </section>
+</Base>
